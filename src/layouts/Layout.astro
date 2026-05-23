@@ -1,0 +1,46 @@
+---
+import Navbar from '../components/Navbar.jsx';
+import MegaFooter from '../components/MegaFooter.jsx';
+import CanvasMatrix from '../components/CanvasMatrix.jsx';
+import DemoModal from '../components/DemoModal.jsx';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+	lang?: string;
+	route?: string;
+}
+
+const { 
+	title, 
+	description = "Terra Link replaces intuitive guesswork with precise subterranean algorithms.", 
+	lang = "en", 
+	route = "home" 
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="min-h-screen bg-white text-slate-900 selection:bg-emerald-200">
+		<DemoModal client:load lang={lang} />
+		<Navbar client:load route={route} lang={lang} />
+		{route === 'home' && <CanvasMatrix client:load />}
+		<main>
+			<slot />
+		</main>
+		<MegaFooter client:load lang={lang} />
+	</body>
+</html>
