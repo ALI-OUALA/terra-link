@@ -36,10 +36,6 @@ export const HomeView = ({ lang = 'en' }) => {
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-12">
           <div className="max-w-3xl animate-slide-up">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-[11px] font-mono uppercase tracking-widest rounded-full mb-8 backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> 
-              {t.hero.tag}
-            </div>
             <h1 className="text-5xl sm:text-6xl md:text-8xl font-medium tracking-tighter text-white leading-[1.05] mb-8 font-display">
               {t.hero.title1}<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">{t.hero.title2}</span>
