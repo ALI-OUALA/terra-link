@@ -1,6 +1,5 @@
 import React from 'react';
 import { Globe } from 'lucide-react';
-import TerraLogo from './TerraLogo';
 import { dict } from './i18n';
 
 export const MegaFooter = ({ lang = 'en' }) => {
@@ -20,9 +19,9 @@ export const MegaFooter = ({ lang = 'en' }) => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
         
         <div className="lg:col-span-2">
-          <div className="flex items-center gap-2 mb-6 text-white">
-            <TerraLogo className="w-8 h-8" />
-            <span className="font-semibold tracking-tight text-xl">Terra Link</span>
+          <div className="flex items-center gap-3 mb-6 text-white animate-fade-in">
+            <img src="/logo.svg" className="w-8 h-8" alt="Terra Link Logo" />
+            <span className="font-semibold tracking-tight text-xl font-display">Terra Link</span>
           </div>
           <p className="text-sm text-slate-500 max-w-sm leading-relaxed mb-6">
             {t.footer.desc}
